@@ -49,6 +49,9 @@ locale connection to your [BluMartin FreeAir 100](https://blumartin.de/wohnrauml
 	Placeholder for the next version (at the beginning of the line):
 	### **WORK IN PROGRESS**
 -->
+### **WORK IN PROGRESS**
+- (@GermanBluefox) The used port is reported to js-controller 8, which warns when a port is used twice
+
 ### 1.1.4 (2026-11-30)
 - (Scrounger) dependencies updated
 

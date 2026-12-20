@@ -16,6 +16,7 @@ import { myIob, myTreeState } from './lib/myIob.js';
 import type { JsonConfigAutocompleteSendTo } from './lib/myTypes.js';
 import * as tree from './lib/tree/index.js';
 import type { Device, DeviceControl } from './lib/types-device.js';
+import { registerUsedResource } from './lib/usedResources.js';
 
 class Freeair extends utils.Adapter {
 
@@ -208,6 +209,7 @@ class Freeair extends utils.Adapter {
 
 			server.listen(this.config.port, async () => {
 				this.log.info(`${logPrefix} listening on port: ${this.config.port}`);
+				void registerUsedResource(this, 'tcpPort', { port: this.config.port });
 				await this.setConnectionStatus(true);
 
 				for (const device of this.config.devices) {
